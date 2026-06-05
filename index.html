@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff7eb3" />
+  <title>How much % are you Aleksandra?</title>
+
+  <!-- ============================================================= -->
+  <!--  EDIT YOUR QUESTIONS IN THE <script> BLOCK NEAR THE BOTTOM.   -->
+  <!--  Look for:  const QUESTIONS = [ ... ]                         -->
+  <!-- ============================================================= -->
+
+  <style>
+    :root {
+      --bg1: #ff9a9e;
+      --bg2: #fecfef;
+      --bg3: #a18cd1;
+      --ink: #2b1b3d;
+      --card: rgba(255, 255, 255, 0.92);
+      --accent: #ff5e9c;
+      --accent-deep: #b14bd8;
+      --good: #18c29c;
+      --muted: #8a7d96;
+      --shadow: 0 18px 50px rgba(120, 50, 140, 0.25);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body { height: 100%; margin: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 45%, var(--bg3) 100%);
+      background-attachment: fixed;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(16px, 4vw, 28px);
+      padding-top: max(env(safe-area-inset-top), 18px);
+      padding-bottom: max(env(safe-area-inset-bottom), 18px);
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      margin: auto;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: clamp(22px, 6vw, 34px);
+      animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .hidden { display: none !important; }
+
+    /* ---------- Welcome ---------- */
+    .emoji-burst {
+      font-size: clamp(48px, 16vw, 76px);
+      text-align: center;
+      line-height: 1;
+      animation: pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+    @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+
+    h1 {
+      font-size: clamp(26px, 8vw, 36px);
+      line-height: 1.12;
+      margin: 14px 0 6px;
+      text-align: center;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0 0 22px;
+      line-height: 1.45;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      padding: 17px 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      box-shadow: 0 10px 24px rgba(177, 75, 216, 0.4);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+
+    .btn.secondary {
+      background: #fff;
+      color: var(--accent-deep);
+      box-shadow: inset 0 0 0 2px rgba(177, 75, 216, 0.35);
+      margin-top: 12px;
+    }
+
+    /* ---------- Progress ---------- */
+    .progress-wrap { margin-bottom: 22px; }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .progress-bar {
+      height: 10px;
+      border-radius: 99px;
+      background: rgba(177, 75, 216, 0.15);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-deep));
+      transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .question-text {
+      font-size: clamp(20px, 5.5vw, 25px);
+      line-height: 1.3;
+      margin: 0 0 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .options { display: flex; flex-direction: column; gap: 12px; }
+
+    .option {
+      text-align: left;
+      width: 100%;
+      border: 2px solid rgba(177, 75, 216, 0.18);
+      background: #fff;
+      color: var(--ink);
+      padding: 16px 18px;
+      border-radius: 16px;
+      font-size: 16.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .option:active { transform: scale(0.98); }
+    .option .dot {
+      flex: 0 0 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(177, 75, 216, 0.35);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .option.selected {
+      border-color: var(--accent-deep);
+      background: linear-gradient(135deg, rgba(255, 94, 156, 0.12), rgba(177, 75, 216, 0.12));
+      box-shadow: 0 8px 20px rgba(177, 75, 216, 0.18);
+    }
+    .option.selected .dot {
+      background: var(--accent-deep);
+      border-color: var(--accent-deep);
+    }
+
+    .nav { margin-top: 22px; display: flex; gap: 12px; }
+    .nav .btn { margin-top: 0; }
+    .nav-back { flex: 0 0 38%; }
+    .nav #nextBtn { flex: 1 1 auto; }
+
+    /* ---------- Result ---------- */
+    .score-ring {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      margin: 6px auto 10px;
+    }
+    .score-ring svg { transform: rotate(-90deg); }
+    .score-ring .track { fill: none; stroke: rgba(177, 75, 216, 0.15); stroke-width: 16; }
+    .score-ring .meter {
+      fill: none;
+      stroke: url(#grad);
+      stroke-width: 16;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .score-num {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-num b { font-size: 52px; line-height: 1; letter-spacing: -0.03em; }
+    .score-num span { font-size: 14px; color: var(--muted); font-weight: 600; margin-top: 4px; }
+
+    .tier {
+      text-align: center;
+      font-size: clamp(22px, 6vw, 28px);
+      font-weight: 800;
+      margin: 12px 0 6px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .tier-desc { text-align: center; color: var(--muted); font-size: 16px; line-height: 1.5; margin: 0 0 22px; }
+
+    .footnote {
+      text-align: center;
+      font-size: 12.5px;
+      color: rgba(43, 27, 61, 0.5);
+      margin-top: 18px;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      pointer-events: none;
+      animation: fall linear forwards;
+      z-index: 5;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(540deg); opacity: 0; }
+    }
+
+    /* ---------- Language toggle ---------- */
+    .lang-toggle {
+      position: fixed;
+      z-index: 20;
+      right: max(env(safe-area-inset-right), 16px);
+      bottom: max(env(safe-area-inset-bottom), 16px);
+      display: flex;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 22px rgba(120, 50, 140, 0.22);
+    }
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.03em;
+      padding: 9px 15px;
+      cursor: pointer;
+      transition: color 0.15s, background 0.15s;
+    }
+    .lang-toggle button.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- WELCOME -->
+    <section id="screen-welcome" class="card">
+      <div class="emoji-burst">🎂✨</div>
+      <h1 id="welcomeTitle">How much % are you Aleksandra?</h1>
+      <p class="subtitle" id="welcomeSubtitle">Welcome to my birthday quiz! Answer 12 questions honestly about yourself — then find out how much % Aleksandra you turned out to be.</p>
+      <button class="btn" id="startBtn">Start the quiz →</button>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="screen-quiz" class="card hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="qCounter">Question 1 of 12</span>
+          <span id="qPercentSeen">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <h2 class="question-text" id="questionText"></h2>
+      <div class="options" id="optionsBox"></div>
+
+      <div class="nav">
+        <button class="btn secondary nav-back hidden" id="backBtn">← Back</button>
+        <button class="btn" id="nextBtn" disabled>Next →</button>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="screen-result" class="card hidden">
+      <div class="score-ring">
+        <svg width="200" height="200" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff5e9c" />
+              <stop offset="100%" stop-color="#b14bd8" />
+            </linearGradient>
+          </defs>
+          <circle class="track" cx="100" cy="100" r="84" />
+          <circle class="meter" id="meter" cx="100" cy="100" r="84" />
+        </svg>
+        <div class="score-num">
+          <b id="scoreNum">0%</b>
+          <span id="scoreLabel">Aleksandra</span>
+        </div>
+      </div>
+
+      <div class="tier" id="tierTitle"></div>
+      <p class="tier-desc" id="tierDesc"></p>
+
+      <button class="btn" id="shareBtn">Share my result 📲</button>
+      <button class="btn secondary" id="retryBtn">Take it again ↺</button>
+
+      <p class="footnote" id="footnote">Made with 🩷 for my birthday</p>
+    </section>
+  </div>
+
+  <div class="lang-toggle" id="langToggle">
+    <button type="button" data-lang="en" class="active">EN</button>
+    <button type="button" data-lang="ru">RU</button>
+  </div>
+
+  <script>
+    /* =================================================================
+       EDIT YOUR QUESTIONS HERE
+       -----------------------------------------------------------------
+       Guests answer each question ABOUT THEMSELVES. The closer their
+       answer is to Aleksandra's own choice, the higher they score.
+
+       Every piece of text is bilingual: { en: "...", ru: "..." }.
+       Edit BOTH languages so the toggle works.
+
+       Each question has:
+         q       -> the question text (asked about the guest)
+         options -> a list of choices. Each choice has:
+                      text   -> { en, ru } what the guest sees
+                      points -> graded rank = how "Aleksandra" it is.
+                                Highest points = Aleksandra's 1st choice,
+                                then descending to 0 for her last choice.
+
+       Point scale just depends on how many options the question has:
+         4 options -> 3, 2, 1, 0   (1st, 2nd, 3rd, 4th choice)
+         3 options -> 2, 1, 0
+         5 options -> 4, 3, 2, 1, 0
+       Each question is auto-normalized, so different scales stay fair.
+       ================================================================= */
+    const QUESTIONS = [
+      {
+        q: { en: "Your favourite season is:", ru: "Твоё любимое время года:" },
+        fixedOrder: true, // keep seasons in their natural order, don't shuffle
+        options: [
+          { text: { en: "Winter ❄️", ru: "Зима ❄️" }, points: 2 },
+          { text: { en: "Spring 🌸", ru: "Весна 🌸" }, points: 1 },
+          { text: { en: "Summer ☀️", ru: "Лето ☀️" }, points: 3 },
+          { text: { en: "Autumn 🍂", ru: "Осень 🍂" }, points: 0 },
+        ],
+      },
+      {
+        q: { en: "Which of these sports would you choose?", ru: "Какой из этих видов спорта ты выберешь?" },
+        options: [
+          { text: { en: "Running 🏃‍♀️", ru: "Бег 🏃‍♀️" }, points: 3 },
+          { text: { en: "Skiing ⛷️", ru: "Лыжи ⛷️" }, points: 2 },
+          { text: { en: "Gym 🏋️‍♀️", ru: "Спортзал 🏋️‍♀️" }, points: 1 },
+          { text: { en: "Yoga 🧘‍♀️", ru: "Йога 🧘‍♀️" }, points: 0 },
+        ],
+      },
+      {
+        q: { en: "On a free Sunday morning, you'll most likely:", ru: "В воскресенье утром ты скорее всего:" },
+        options: [
+          { text: { en: "Wake up early and do 2 hours of sport 💪", ru: "Встанешь рано и 2 часа позанимаешься спортом 💪" }, points: 3 },
+          { text: { en: "Sleep until noon 😴", ru: "Будешь спать до полудня 😴" }, points: 2 },
+          { text: { en: "Deep-clean the whole apartment 🧹", ru: "Устроишь генеральную уборку 🧹" }, points: 1 },
+          { text: { en: "Game with the curtains shut 🎮", ru: "Будешь играть с задёрнутыми шторами 🎮" }, points: 0 },
+        ],
+      },
+      {
+        q: { en: "Which of these emoji would you rather use?", ru: "Какой из этих эмодзи ты выберешь?" },
+        options: [
+          { text: { en: "😄", ru: "😄" }, points: 3 },
+          { text: { en: "🙌", ru: "🙌" }, points: 2 },
+          { text: { en: ")", ru: ")" }, points: 1 },
+          { text: { en: "😊", ru: "😊" }, points: 0 },
+        ],
+      },
+      {
+        q: { en: "When your partner leaves their stuff lying around, you:", ru: "Когда партнёр разбрасывает свои вещи, ты:" },
+        options: [
+          { text: { en: "Hide it", ru: "Спрячешь их" }, points: 3 },
+          { text: { en: "Ask them to clean it up", ru: "Попросишь убрать" }, points: 2 },
+          { text: { en: "Clean it yourself and tell them where it is", ru: "Уберёшь сам(а) и скажешь, где они лежат" }, points: 1 },
+          { text: { en: "Throw it away", ru: "Выбросишь" }, points: 0 },
+        ],
+      },
+      {
+        q: { en: "You run a half-marathon with a great time — then find out an older lady beat you by one minute. You feel:", ru: "Ты пробежал(а) полумарафон с отличным временем — но узнаешь, что бабуля обогнала тебя на минуту. Ты:" },
+        options: [
+          { text: { en: "Satisfied, but I keep reminding everyone she had more time to train 😅", ru: "Доволен(льна), но постоянно напоминаю всем, что у неё было больше времени на тренировки 😅" }, points: 2 },
+          { text: { en: "Not happy anymore, even upset 😤", ru: "Уже не радуюсь, даже расстроен(а) 😤" }, points: 1 },
+          { text: { en: "Genuinely happy, I still did great! 😄", ru: "Искренне рад(а), я всё равно молодец! 😄" }, points: 0 },
+        ],
+      },
+      {
+        q: { en: "On trips, you enjoy the most:", ru: "В поездках тебе больше всего нравится:" },
+        options: [
+          { text: { en: "Taking photos or filming 📸", ru: "Фотографировать или снимать видео 📸" }, points: 3 },
+          { text: { en: "Walking around with no goal 🚶‍♀️", ru: "Гулять без цели 🚶‍♀️" }, points: 2 },
+          { text: { en: "Going to museums 🏛️", ru: "Ходить по музеям 🏛️" }, points: 1 },
+          { text: { en: "Visiting cozy cafés ☕", ru: "Заходить в уютные кафе ☕" }, points: 0 },
+        ],
+      },
+      {
+        q: { en: "Which of these countries would you rather visit?", ru: "Какую из этих стран тебе хочется посетить?" },
+        options: [
+          { text: { en: "Great Britain 🇬🇧", ru: "Великобритания 🇬🇧" }, points: 3 },
+          { text: { en: "Australia 🇦🇺", ru: "Австралия 🇦🇺" }, points: 2 },
+          { text: { en: "Thailand 🇹🇭", ru: "Таиланд 🇹🇭" }, points: 1 },
+          { text: { en: "Spain 🇪🇸", ru: "Испания 🇪🇸" }, points: 0 },
+        ],
+      },
+      {
+        q: { en: "You get to the office, make a cup of tea, and see a message from the legal team saying they won't help with your project. You:", ru: "Ты приходишь в офис, завариваешь чай и видишь сообщение от юристов, что они не будут помогать с твоим проектом. Ты:" },
+        options: [
+          { text: { en: "Spill your tea in the sink and go home", ru: "Выльешь чай в раковину и уйдёшь домой" }, points: 3 },
+          { text: { en: "Escalate to your manager", ru: "Эскалируешь руководителю" }, points: 2 },
+          { text: { en: "Politely explain why you need their help", ru: "Вежливо объяснишь, почему нужна их помощь" }, points: 1 },
+          { text: { en: "Send an angry message", ru: "Отправишь злое сообщение" }, points: 0 },
+        ],
+      },
+      {
+        q: { en: "Do you like trying new hobbies?", ru: "Ты любишь пробовать новые хобби?" },
+        options: [
+          { text: { en: "No room for new hobbies, thanks", ru: "Нет места для новых хобби, спасибо" }, points: 2 },
+          { text: { en: "Only if it's something I really want", ru: "Только если очень захочу" }, points: 1 },
+          { text: { en: "Always up to try something new", ru: "Всегда готова попробовать что-то новое" }, points: 0 },
+        ],
+      },
+      {
+        q: { en: "Your spirit animal is:", ru: "Твоё тотемное животное:" },
+        options: [
+          { text: { en: "Rabbit 🐰", ru: "Кролик 🐰" }, points: 4 },
+          { text: { en: "Cat 🐱", ru: "Кошка 🐱" }, points: 3 },
+          { text: { en: "Fox 🦊", ru: "Лиса 🦊" }, points: 2 },
+          { text: { en: "Dragon 🐉", ru: "Дракон 🐉" }, points: 1 },
+          { text: { en: "Unicorn 🦄", ru: "Единорог 🦄" }, points: 0 },
+        ],
+      },
+      {
+        q: { en: "The most important thing on your birthday is:", ru: "Самое важное в твой день рождения:" },
+        options: [
+          { text: { en: "Seeing my friends 👯", ru: "Увидеть друзей 👯" }, points: 2 },
+          { text: { en: "Getting lots of presents 🎁", ru: "Получить много подарков 🎁" }, points: 1 },
+          { text: { en: "Getting warm wishes 💌", ru: "Получить тёплые пожелания 💌" }, points: 0 },
+          { text: { en: "All of the above 🥳", ru: "Всё вышеперечисленное 🥳" }, points: 3, pinLast: true },
+        ],
+      },
+    ];
+
+    /* =================================================================
+       RESULT TIERS — edit the labels/descriptions to taste.
+       `min` is the lowest score (%) that earns this tier.
+       ================================================================= */
+    const TIERS = [
+      { min: 90, title: { en: "You ARE Aleksandra 👑", ru: "Ты и есть Александра 👑" }, desc: { en: "Great minds think alike.", ru: "Великие умы мыслят одинаково." } },
+      { min: 70, title: { en: "Practically Aleksandra 🩷", ru: "Практически Александра 🩷" }, desc: { en: "So much overlap it's almost suspicious.", ru: "Так много совпадений, что даже подозрительно." } },
+      { min: 50, title: { en: "Half Aleksandra ✨", ru: "Наполовину Александра ✨" }, desc: { en: "Half me, half you — exactly enough in common to keep it interesting.", ru: "Наполовину я, наполовину ты — ровно столько общего, чтобы было интересно." } },
+      { min: 30, title: { en: "A little bit Aleksandra 👀", ru: "Немного Александра 👀" }, desc: { en: "We overlap here and there, but you're your own person…", ru: "Кое в чём мы похожи, но ты — это ты…" } },
+      { min: 0,  title: { en: "Aleksandra's total opposite 🙃", ru: "Полная противоположность Александры 🙃" }, desc: { en: "We're wired completely differently…", ru: "Мы устроены совершенно по-разному…" } },
+    ];
+
+    /* =================================================================
+       UI STRINGS — everything outside the questions/tiers.
+       ================================================================= */
+    const UI = {
+      en: {
+        title: "How much % are you Aleksandra?",
+        subtitle: "Welcome to my birthday quiz! Answer 12 questions honestly about yourself — then find out how much % Aleksandra you turned out to be.",
+        start: "Start the quiz →",
+        questionOf: (n, total) => `Question ${n} of ${total}`,
+        next: "Next →",
+        back: "← Back",
+        seeResult: "See my result ✨",
+        scoreLabel: "Aleksandra",
+        share: "Share my result 📲",
+        copied: "Copied! ✅",
+        retry: "Take it again ↺",
+        footnote: "Made with 🩷 for my birthday",
+        shareTitle: "How much % are you Aleksandra?",
+        shareText: (score, tierTitle) => `I'm ${score}% Aleksandra — "${tierTitle}". How much are YOU? 🎂`,
+      },
+      ru: {
+        title: "На сколько % ты Александра?",
+        subtitle: "Добро пожаловать на квиз в честь моего дня рождения! Ответь честно на 12 вопросов о себе — и узнай, на сколько % ты оказалась Александрой.",
+        start: "Начать квиз →",
+        questionOf: (n, total) => `Вопрос ${n} из ${total}`,
+        next: "Дальше →",
+        back: "← Назад",
+        seeResult: "Узнать результат ✨",
+        scoreLabel: "Александра",
+        share: "Поделиться результатом 📲",
+        copied: "Скопировано! ✅",
+        retry: "Пройти заново ↺",
+        footnote: "Сделано с 🩷 ко дню рождения",
+        shareTitle: "На сколько % ты Александра?",
+        shareText: (score, tierTitle) => `Я на ${score}% Александра — «${tierTitle}». А насколько ты? 🎂`,
+      },
+    };
+
+    /* ===================== APP LOGIC (no need to edit) ================= */
+    const screens = {
+      welcome: document.getElementById("screen-welcome"),
+      quiz: document.getElementById("screen-quiz"),
+      result: document.getElementById("screen-result"),
+    };
+    const optionsBox = document.getElementById("optionsBox");
+    const questionText = document.getElementById("questionText");
+    const qCounter = document.getElementById("qCounter");
+    const qPercentSeen = document.getElementById("qPercentSeen");
+    const progressFill = document.getElementById("progressFill");
+    const nextBtn = document.getElementById("nextBtn");
+    const backBtn = document.getElementById("backBtn");
+    const welcomeTitle = document.getElementById("welcomeTitle");
+    const welcomeSubtitle = document.getElementById("welcomeSubtitle");
+    const scoreLabel = document.getElementById("scoreLabel");
+    const footnote = document.getElementById("footnote");
+    const shareBtn = document.getElementById("shareBtn");
+    const retryBtn = document.getElementById("retryBtn");
+    const langToggle = document.getElementById("langToggle");
+
+    let lang = "en";
+    let lastScore = null; // remembered so the result screen can re-translate
+
+    // Pick the right language string from a { en, ru } object.
+    const L = (obj) => (obj && obj[lang] != null ? obj[lang] : obj && obj.en) || "";
+
+    let current = 0;
+    const answers = new Array(QUESTIONS.length).fill(null);
+
+    // Display order per question so options aren't shown in preference order.
+    // Built once per quiz run so the order stays stable when going Back.
+    let displayOrders = [];
+
+    function buildDisplayOrders() {
+      displayOrders = QUESTIONS.map((item) => {
+        let order = item.options.map((_, i) => i);
+        if (!item.fixedOrder) {
+          for (let i = order.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [order[i], order[j]] = [order[j], order[i]];
+          }
+        }
+        // Any option flagged pinLast always goes to the bottom.
+        const pinned = order.filter((i) => item.options[i].pinLast);
+        if (pinned.length) {
+          order = order.filter((i) => !item.options[i].pinLast).concat(pinned);
+        }
+        return order;
+      });
+    }
+
+    function show(name) {
+      Object.values(screens).forEach((s) => s.classList.add("hidden"));
+      screens[name].classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      const item = QUESTIONS[current];
+      questionText.textContent = L(item.q);
+      qCounter.textContent = UI[lang].questionOf(current + 1, QUESTIONS.length);
+      const pct = Math.round((current / QUESTIONS.length) * 100);
+      qPercentSeen.textContent = pct + "%";
+      progressFill.style.width = pct + "%";
+
+      optionsBox.innerHTML = "";
+      const order = displayOrders[current] || item.options.map((_, i) => i);
+      order.forEach((optIndex) => {
+        const opt = item.options[optIndex];
+        const btn = document.createElement("button");
+        btn.className = "option" + (answers[current] === optIndex ? " selected" : "");
+        const label = document.createElement("span");
+        label.textContent = L(opt.text);
+        const dot = document.createElement("span");
+        dot.className = "dot";
+        btn.append(dot, label);
+        btn.addEventListener("click", () => {
+          answers[current] = optIndex;
+          renderQuestion();
+        });
+        optionsBox.appendChild(btn);
+      });
+
+      nextBtn.disabled = answers[current] === null;
+      nextBtn.textContent = current === QUESTIONS.length - 1 ? UI[lang].seeResult : UI[lang].next;
+      backBtn.textContent = UI[lang].back;
+      backBtn.classList.toggle("hidden", current === 0);
+    }
+
+    function computeScore() {
+      let earned = 0;
+      let max = 0;
+      QUESTIONS.forEach((item, qi) => {
+        const best = Math.max(...item.options.map((o) => o.points));
+        max += best;
+        const chosen = answers[qi];
+        if (chosen !== null) earned += item.options[chosen].points;
+      });
+      if (max === 0) return 0;
+      return Math.round((earned / max) * 100);
+    }
+
+    function tierFor(score) {
+      return TIERS.find((t) => score >= t.min) || TIERS[TIERS.length - 1];
+    }
+
+    // Sets the result-screen text for the current language (re-callable on toggle).
+    function paintResultText() {
+      if (lastScore === null) return;
+      const tier = tierFor(lastScore);
+      document.getElementById("tierTitle").textContent = L(tier.title);
+      document.getElementById("tierDesc").textContent = L(tier.desc);
+      shareBtn.onclick = () => shareResult(lastScore, tier);
+    }
+
+    function showResult() {
+      const score = computeScore();
+      lastScore = score;
+      show("result");
+
+      // animate ring
+      const r = 84;
+      const circ = 2 * Math.PI * r;
+      const meter = document.getElementById("meter");
+      meter.style.strokeDasharray = circ;
+      meter.style.strokeDashoffset = circ;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          meter.style.strokeDashoffset = circ * (1 - score / 100);
+        });
+      });
+
+      // animate number
+      const scoreNum = document.getElementById("scoreNum");
+      let shown = 0;
+      const step = Math.max(1, Math.round(score / 40));
+      const timer = setInterval(() => {
+        shown = Math.min(score, shown + step);
+        scoreNum.textContent = shown + "%";
+        if (shown >= score) clearInterval(timer);
+      }, 28);
+
+      paintResultText();
+      launchConfetti();
+    }
+
+    function shareResult(score, tier) {
+      const text = UI[lang].shareText(score, L(tier.title));
+      if (navigator.share) {
+        navigator.share({ title: UI[lang].shareTitle, text }).catch(() => {});
+      } else {
+        navigator.clipboard?.writeText(text);
+        const original = UI[lang].share;
+        shareBtn.textContent = UI[lang].copied;
+        setTimeout(() => (shareBtn.textContent = original), 1600);
+      }
+    }
+
+    function launchConfetti() {
+      const emojis = ["🎉", "🩷", "✨", "🎂", "🥳", "💜"];
+      for (let i = 0; i < 26; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.animationDuration = 2.4 + Math.random() * 2 + "s";
+        c.style.animationDelay = Math.random() * 0.6 + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 5200);
+      }
+    }
+
+    function resetQuiz() {
+      current = 0;
+      answers.fill(null);
+      buildDisplayOrders();
+      renderQuestion();
+      show("quiz");
+    }
+
+    // Applies the current language to every static label + the active screen.
+    function applyLang() {
+      const s = UI[lang];
+      welcomeTitle.textContent = s.title;
+      welcomeSubtitle.textContent = s.subtitle;
+      document.getElementById("startBtn").textContent = s.start;
+      scoreLabel.textContent = s.scoreLabel;
+      footnote.textContent = s.footnote;
+      shareBtn.textContent = s.share;
+      retryBtn.textContent = s.retry;
+      document.documentElement.lang = lang;
+
+      langToggle.querySelectorAll("button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+
+      // Re-render whichever screen is currently visible.
+      if (!screens.quiz.classList.contains("hidden")) renderQuestion();
+      if (!screens.result.classList.contains("hidden")) paintResultText();
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      buildDisplayOrders();
+      renderQuestion();
+      show("quiz");
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (answers[current] === null) return;
+      if (current === QUESTIONS.length - 1) {
+        showResult();
+      } else {
+        current++;
+        renderQuestion();
+      }
+    });
+
+    backBtn.addEventListener("click", () => {
+      if (current > 0) {
+        current--;
+        renderQuestion();
+      }
+    });
+
+    retryBtn.addEventListener("click", resetQuiz);
+
+    langToggle.addEventListener("click", (e) => {
+      const choice = e.target.closest("button");
+      if (!choice || choice.dataset.lang === lang) return;
+      lang = choice.dataset.lang;
+      applyLang();
+    });
+
+    applyLang();
+  </script>
+</body>
+</html>
